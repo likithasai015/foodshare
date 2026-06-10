@@ -1,6 +1,9 @@
+
 import { Link } from "react-router-dom";
 
 function Home() {
+  const isMobile = window.innerWidth <= 768;
+
   return (
     <div
       style={{
@@ -14,13 +17,16 @@ function Home() {
       <nav
         style={{
           backgroundColor: "white",
-          padding: "20px 50px",
+          padding: isMobile ? "15px 20px" : "20px 50px",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
+          flexWrap: "wrap",
+          gap: "15px",
           boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
           position: "sticky",
           top: 0,
+          zIndex: 100,
         }}
       >
         <Link
@@ -30,7 +36,7 @@ function Home() {
             color: "#FF6B35",
           }}
         >
-          <h2>🍽️ FoodShare</h2>
+          <h2 style={{ margin: 0 }}>🍽️ FoodShare</h2>
         </Link>
 
         <div>
@@ -66,14 +72,15 @@ function Home() {
       <section
         style={{
           textAlign: "center",
-          padding: "80px 20px",
+          padding: isMobile ? "60px 20px" : "80px 20px",
         }}
       >
         <h1
           style={{
-            fontSize: "55px",
+            fontSize: isMobile ? "40px" : "55px",
             color: "#FF6B35",
             marginBottom: "20px",
+            lineHeight: "1.2",
           }}
         >
           Share Food. Spread Hope.
@@ -81,48 +88,60 @@ function Home() {
 
         <p
           style={{
-            fontSize: "22px",
+            fontSize: isMobile ? "18px" : "22px",
             maxWidth: "700px",
             margin: "0 auto 40px",
             color: "#555",
+            padding: "0 10px",
           }}
         >
           FoodShare connects restaurants, NGOs, and volunteers
           to reduce food waste and fight hunger together.
         </p>
 
-        <Link to="/donate">
-          <button
-            style={{
-              backgroundColor: "#4CAF50",
-              color: "white",
-              border: "none",
-              padding: "15px 30px",
-              borderRadius: "10px",
-              fontSize: "18px",
-              marginRight: "15px",
-              cursor: "pointer",
-            }}
-          >
-            Donate Food
-          </button>
-        </Link>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "20px",
+          }}
+        >
+          <Link to="/donate">
+            <button
+              style={{
+                backgroundColor: "#4CAF50",
+                color: "white",
+                border: "none",
+                padding: "15px 30px",
+                borderRadius: "10px",
+                fontSize: "18px",
+                width: isMobile ? "250px" : "auto",
+                cursor: "pointer",
+              }}
+            >
+              Donate Food
+            </button>
+          </Link>
 
-        <Link to="/donations">
-          <button
-            style={{
-              backgroundColor: "#FF6B35",
-              color: "white",
-              border: "none",
-              padding: "15px 30px",
-              borderRadius: "10px",
-              fontSize: "18px",
-              cursor: "pointer",
-            }}
-          >
-            View Donations
-          </button>
-        </Link>
+          <Link to="/donations">
+            <button
+              style={{
+                backgroundColor: "#FF6B35",
+                color: "white",
+                border: "none",
+                padding: "15px 30px",
+                borderRadius: "10px",
+                fontSize: "18px",
+                width: isMobile ? "250px" : "auto",
+                cursor: "pointer",
+              }}
+            >
+              View Donations
+            </button>
+          </Link>
+        </div>
       </section>
 
       {/* Statistics */}
@@ -147,7 +166,7 @@ function Home() {
               backgroundColor: "white",
               padding: "25px",
               borderRadius: "15px",
-              minWidth: "220px",
+              minWidth: isMobile ? "250px" : "220px",
               textAlign: "center",
               boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
             }}
@@ -186,7 +205,7 @@ function Home() {
               style={{
                 backgroundColor: "white",
                 padding: "30px",
-                width: "220px",
+                width: isMobile ? "250px" : "220px",
                 borderRadius: "15px",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
               }}
@@ -208,7 +227,7 @@ function Home() {
       >
         <h2>Be a Part of the Change</h2>
 
-        <p style={{ fontSize: "18px" }}>
+        <p style={{ fontSize: isMobile ? "16px" : "18px" }}>
           Join FoodShare today and help us build a hunger-free
           community.
         </p>
@@ -255,3 +274,4 @@ function Home() {
 }
 
 export default Home;
+
